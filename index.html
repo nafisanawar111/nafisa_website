@@ -1,0 +1,325 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Caite Hevner Design</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--pink:#E8006F;--gap:5px;--r:6px}
+ 
+body{
+  background:var(--pink);
+  font-family:system-ui,sans-serif;
+  width:100%;
+  height:100vh;
+  overflow:hidden;
+}
+ 
+.pg{
+  background:var(--pink);
+  width:100%;
+  height:100vh;
+  min-height:580px;
+  display:grid;
+  gap:var(--gap);
+  padding:var(--gap);
+  grid-template-columns:160px 180px 1fr 1fr 1fr 150px;
+  grid-template-rows:1.4fr 1fr 1fr 0.85fr 1.4fr;
+}
+ 
+.c{
+  position:relative;
+  border-radius:var(--r);
+  overflow:hidden;
+  background:#131313;
+  border:2px solid transparent;
+  transition:border-color .15s;
+  cursor:pointer;
+}
+.c:hover{border-color:var(--pink);z-index:5}
+.fill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.32);pointer-events:none;z-index:1}
+.scrim-dark{position:absolute;inset:0;background:rgba(0,0,0,.50);pointer-events:none;z-index:1}
+ 
+/* DESKTOP grid placement */
+.cphoto   {grid-column:1;    grid-row:1/5}
+.clogo    {grid-column:2/4;  grid-row:1;  background:var(--pink)!important;display:flex;align-items:center;padding:0 24px;cursor:default}
+.clogo:hover{border-color:rgba(255,255,255,.35)!important}
+.creel    {grid-column:4/6;  grid-row:1/4}
+.cinsta   {grid-column:6;    grid-row:1;  background:#0a0a0a!important}
+.cwntall  {grid-column:2;    grid-row:2/5;background:#0a0a0a!important;display:flex;flex-direction:column;padding:16px 14px 0;cursor:default;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.cslider  {grid-column:3;    grid-row:2/4;overflow:hidden;cursor:grab}
+.cslider:active{cursor:grabbing}
+.ccontact {grid-column:6;    grid-row:2;  background:var(--pink)!important}
+.ccontact:hover{border-color:#fff!important}
+.cwho     {grid-column:3/6;  grid-row:4;  background:#1a1a1a!important;display:flex;align-items:center;gap:14px;padding:10px 18px;cursor:default}
+.ccv      {grid-column:6;    grid-row:3/5;background:#1a1a1a!important}
+.cwnbottom{grid-column:1/3;  grid-row:5;  background:#0a0a0a!important;display:flex;align-items:center;padding:10px 18px;cursor:default;border-top-right-radius:0}
+.cdesign  {grid-column:3/5;  grid-row:5}
+.ctheat   {grid-column:5/7;  grid-row:5}
+ 
+/* logo */
+.logo-script{font-size:clamp(30px,3.2vw,52px);font-family:Georgia,serif;font-style:italic;color:#fff;font-weight:400;line-height:1}
+.logo-text  {font-size:clamp(10px,.9vw,14px);color:rgba(255,255,255,.85);letter-spacing:.06em;margin-left:14px}
+ 
+/* reel */
+.reel-lbl{position:absolute;bottom:12px;right:12px;z-index:10;font-size:clamp(22px,2.6vw,38px);font-weight:800;color:#fff;letter-spacing:.12em;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+ 
+/* nav */
+.nav-lbl{font-size:clamp(12px,1.3vw,18px);font-weight:700;color:#fff;letter-spacing:.1em;display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+.badge{position:absolute;bottom:7px;right:7px;width:22px;height:22px;border-radius:50%;background:#fff;color:var(--pink);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;z-index:10}
+ 
+/* what's new */
+.wn-title{font-size:clamp(26px,3vw,46px);font-weight:800;color:#fff;line-height:.9;letter-spacing:-.01em;flex-shrink:0}
+.wn-chev {color:var(--pink);font-size:16px;margin-top:8px;margin-bottom:10px;letter-spacing:-1px;flex-shrink:0}
+.wn-list {list-style:disc;padding-left:14px;flex:1;overflow:hidden}
+.wn-list li{font-size:clamp(7px,.72vw,10px);color:#b0b0b0;line-height:1.45;margin-bottom:4px;font-weight:500}
+.wn-list-h{list-style:disc;padding-left:14px;columns:2;gap:20px;width:100%}
+.wn-list-h li{font-size:clamp(7px,.72vw,10px);color:#b0b0b0;line-height:1.45;margin-bottom:3px;font-weight:500;break-inside:avoid}
+ 
+/* square slider */
+.sq-wrap {position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.sq-inner{position:relative;overflow:hidden;border-radius:var(--r)}
+.sl-track{display:flex;height:100%;transition:transform .4s cubic-bezier(.4,0,.2,1);will-change:transform}
+.sl-slide{flex:0 0 100%;height:100%;position:relative}
+.sl-slide img{width:100%;height:100%;object-fit:cover;display:block}
+.sl-cap  {position:absolute;bottom:14px;left:10px;font-size:10px;color:rgba(255,255,255,.7);font-style:italic;z-index:10}
+.sl-btn  {position:absolute;top:50%;transform:translateY(-50%);z-index:20;background:rgba(0,0,0,.5);border:none;color:#fff;width:26px;height:34px;font-size:17px;display:flex;align-items:center;justify-content:center;border-radius:3px;cursor:pointer;transition:background .15s}
+.sl-btn:hover{background:var(--pink)}
+.slp{left:6px}.sln{right:6px}
+.sl-dots{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);display:flex;gap:5px;z-index:20}
+.sl-dot {width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.35);border:none;cursor:pointer;transition:background .18s;padding:0}
+.sl-dot.on{background:#fff}
+ 
+/* who we are */
+.who-title{font-size:clamp(16px,2vw,28px);font-weight:800;color:var(--pink);line-height:.9;flex-shrink:0}
+.who-bar  {width:2px;align-self:stretch;background:var(--pink);border-radius:2px;flex-shrink:0;min-height:30px}
+.who-text {font-size:clamp(8px,.78vw,11px);color:#bbb;line-height:1.6;font-weight:500}
+ 
+/* bottom panel labels */
+.bot-lbl{position:absolute;bottom:12px;left:14px;z-index:10;font-size:clamp(12px,1.5vw,22px);font-weight:800;color:#fff;letter-spacing:.1em;text-shadow:0 2px 14px rgba(0,0,0,.85)}
+ 
+/* TABLET */
+@media(max-width:1024px) and (min-width:641px){
+  .pg{
+    grid-template-columns:120px 140px 1fr 1fr 1fr 110px;
+    grid-template-rows:1.4fr 1fr 1fr 0.85fr 1.4fr;
+  }
+}
+ 
+/* MOBILE — order: chd, img, reel, insta, contact, cv, video, whats new, passage(wnbottom), who we are, design, theater */
+@media(max-width:640px){
+  body{height:auto;overflow-y:auto;overflow-x:hidden}
+  .pg{
+    display:flex;
+    flex-direction:column;
+    height:auto;
+    gap:var(--gap);
+    padding:var(--gap);
+  }
+ 
+  /* all cards base */
+  .c{border-radius:var(--r)}
+ 
+  .clogo    {order:1; height:72px;   background:var(--pink)!important;display:flex;align-items:center;padding:0 20px}
+  .cphoto   {order:2; height:280px}
+  .creel    {order:3; height:200px}
+  .cinsta   {order:4; height:56px}
+  .ccontact {order:5; height:56px}
+  .ccv      {order:6; height:56px}
+  .cslider  {order:7; height:260px}
+  .cwntall  {order:8; min-height:200px; border-radius:var(--r); border-bottom-left-radius:0; border-bottom-right-radius:0}
+  .cwnbottom{order:9; min-height:160px; border-top-left-radius:0; border-top-right-radius:0}
+  .cwho     {order:10;min-height:100px; flex-direction:column; align-items:flex-start; padding:14px}
+  .cdesign  {order:11;height:180px}
+  .ctheat   {order:12;height:180px}
+ 
+  /* mobile typography bumps */
+  .logo-script{font-size:36px}
+  .logo-text  {font-size:13px}
+  .wn-title   {font-size:34px}
+  .wn-list li {font-size:12px}
+  .wn-list-h  {columns:1}
+  .wn-list-h li{font-size:12px}
+  .who-title  {font-size:22px;margin-bottom:8px}
+  .who-bar    {width:100%;height:2px;min-height:unset;margin-bottom:8px;align-self:auto}
+  .who-text   {font-size:12px}
+  .reel-lbl   {font-size:30px}
+  .bot-lbl    {font-size:16px}
+  .nav-lbl    {font-size:16px}
+}
+</style>
+</head>
+<body>
+ 
+<div class="pg">
+ 
+  <!-- CHD LOGO -->
+  <div class="c clogo">
+    <span class="logo-script">CHD</span>
+    <span class="logo-text">caite hevner design</span>
+  </div>
+ 
+  <!-- PHOTO -->
+  <div class="c cphoto">
+    <img class="fill" src="https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?w=500&q=85" alt="Performer"/>
+    <div class="scrim"></div>
+  </div>
+ 
+  <!-- REEL -->
+  <div class="c creel">
+    <img class="fill" src="https://images.unsplash.com/photo-1560169897-fc0cdbdfa4d5?w=900&q=85" alt="Reel"/>
+    <div class="scrim"></div>
+    <span class="reel-lbl">REEL</span>
+  </div>
+ 
+  <!-- INSTA -->
+  <div class="c cinsta">
+    <div class="nav-lbl">INSTA</div>
+  </div>
+ 
+  <!-- CONTACT -->
+  <div class="c ccontact">
+    <div class="nav-lbl">Contact</div>
+    <div class="badge">&#10022;</div>
+  </div>
+ 
+  <!-- CV -->
+  <div class="c ccv">
+    <div class="nav-lbl">CV</div>
+  </div>
+ 
+  <!-- VIDEO SLIDER -->
+  <div class="c cslider" id="sw">
+    <div class="sq-wrap">
+      <div class="sq-inner" id="sqInner">
+        <div class="sl-track" id="st">
+          <div class="sl-slide">
+            <img src="https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?w=800&q=85" alt="Romy and Michele"/>
+            <div class="sl-cap">Romy &amp; Michele: The Musical</div>
+          </div>
+          <div class="sl-slide">
+            <img src="https://images.unsplash.com/photo-1514306191717-452ec28c7814?w=800&q=85" alt="Broadway Bares"/>
+            <div class="sl-cap">Broadway Bares 33</div>
+          </div>
+          <div class="sl-slide">
+            <img src="https://images.unsplash.com/photo-1581090464777-f3220bbe1b8b?w=800&q=85" alt="Dylan Mulvaney"/>
+            <div class="sl-cap">Dylan Mulvaney's Least Problematic Woman</div>
+          </div>
+          <div class="sl-slide">
+            <img src="https://images.unsplash.com/photo-1503095396549-807759245b35?w=800&q=85" alt="Elephant Shoes"/>
+            <div class="sl-cap">Elephant Shoes — Two River Theater</div>
+          </div>
+        </div>
+        <button class="sl-btn slp" id="sp">&#8249;</button>
+        <button class="sl-btn sln" id="sn">&#8250;</button>
+        <div class="sl-dots" id="sd"></div>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- WHAT'S NEW tall (L top) -->
+  <div class="c cwntall">
+    <h2 class="wn-title">WHAT'S<br>NEW?</h2>
+    <div class="wn-chev">&#10099;&#10099;</div>
+    <ul class="wn-list">
+      <li>Romy &amp; Michele: The Musical — New York Premiere at Stage 42</li>
+      <li>Dylan Mulvaney's Least Problematic Woman — premiered at the Lucille Lortel Theatre</li>
+      <li>Trisha Paytas' Big Broadway Dream — Broadway production design debut, all proceeds benefiting the Entertainment Community Fund</li>
+      <li>Rolling Thunder — U.S. premiere at New World Stages</li>
+      <li>Broadway Bares 33 — record-breaking $2,447,967 raised for Broadway Cares / Equity Fights AIDs</li>
+      <li>Upcoming: Elephant Shoes at Two River Theater (May 2026)</li>
+    </ul>
+  </div>
+ 
+  <!-- WHAT'S NEW bottom passage (L base) -->
+  <div class="c cwnbottom">
+    <ul class="wn-list-h">
+      <li>Romy &amp; Michele: The Musical — Stage 42</li>
+      <li>Dylan Mulvaney's Least Problematic Woman — Lucille Lortel</li>
+      <li>Trisha Paytas' Big Broadway Dream — production design debut</li>
+      <li>Rolling Thunder — New World Stages</li>
+      <li>Broadway Bares 33 — $2,447,967 raised for BC/EFA</li>
+      <li>Upcoming: Elephant Shoes at Two River Theater (May 2026)</li>
+    </ul>
+  </div>
+ 
+  <!-- WHO WE ARE -->
+  <div class="c cwho">
+    <h2 class="who-title">WHO<br>WE<br>ARE?</h2>
+    <div class="who-bar"></div>
+    <p class="who-text">We create bold, imaginative designs that bring stories to life — from Broadway productions to immersive installations, concerts, and events across the globe.</p>
+  </div>
+ 
+  <!-- DESIGN STUDIO -->
+  <div class="c cdesign">
+    <img class="fill" src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1000&q=85" alt="Design Studio"/>
+    <div class="scrim-dark"></div>
+    <span class="bot-lbl">DESIGN STUDIO</span>
+  </div>
+ 
+  <!-- THEATRICAL DESIGN -->
+  <div class="c ctheat">
+    <img class="fill" src="https://images.unsplash.com/photo-1503095396549-807759245b35?w=1000&q=85" alt="Theatrical Design"/>
+    <div class="scrim-dark"></div>
+    <span class="bot-lbl">THEATRICAL DESIGN</span>
+  </div>
+ 
+</div>
+ 
+<script>
+const track  = document.getElementById('st');
+const wrap   = document.getElementById('sw');
+const dotsEl = document.getElementById('sd');
+const slides = track.querySelectorAll('.sl-slide');
+const total  = slides.length;
+let cur = 0, startX = 0, isDrag = false, autoT;
+ 
+for(let i = 0; i < total; i++){
+  const d = document.createElement('button');
+  d.className = 'sl-dot' + (i === 0 ? ' on' : '');
+  d.onclick = () => goTo(i);
+  dotsEl.appendChild(d);
+}
+ 
+function goTo(n){
+  cur = ((n % total) + total) % total;
+  track.style.transform = `translateX(-${cur * 100}%)`;
+  dotsEl.querySelectorAll('.sl-dot').forEach((d,i) => d.classList.toggle('on', i === cur));
+  resetAuto();
+}
+function resetAuto(){
+  clearInterval(autoT);
+  autoT = setInterval(() => goTo(cur + 1), 5000);
+}
+resetAuto();
+ 
+document.getElementById('sp').onclick = e => { e.stopPropagation(); goTo(cur - 1); };
+document.getElementById('sn').onclick = e => { e.stopPropagation(); goTo(cur + 1); };
+ 
+wrap.addEventListener('touchstart', e => { startX = e.touches[0].clientX; isDrag = true; }, { passive: true });
+wrap.addEventListener('touchend',   e => {
+  if(!isDrag) return; isDrag = false;
+  const dx = startX - e.changedTouches[0].clientX;
+  if(Math.abs(dx) > 40) goTo(cur + (dx > 0 ? 1 : -1));
+});
+wrap.addEventListener('mousedown', e => { startX = e.clientX; isDrag = true; e.preventDefault(); });
+wrap.addEventListener('mouseup',   e => {
+  if(!isDrag) return; isDrag = false;
+  const dx = startX - e.clientX;
+  if(Math.abs(dx) > 40) goTo(cur + (dx > 0 ? 1 : -1));
+});
+ 
+function fixSquare(){
+  const inner  = document.getElementById('sqInner');
+  const parent = inner.parentElement;
+  const s = Math.min(parent.offsetWidth, parent.offsetHeight);
+  inner.style.width  = s + 'px';
+  inner.style.height = s + 'px';
+}
+fixSquare();
+window.addEventListener('resize', fixSquare);
+</script>
+</body>
+</html>
